@@ -308,8 +308,13 @@ $('btnJpg').onclick=()=>download('image/jpeg','jpg');
 if(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.jpg',{type:'image/jpeg'})]}))$('btnShare').classList.remove('hidden');
 $('btnShare').onclick=()=>{if(!ready())return;flat().toBlob(async b=>{const f=new File([b],`frame_${stamp()}.jpg`,{type:'image/jpeg'});
   try{await navigator.share({files:[f],title:'Ảnh frame'})}catch(e){if(e.name!=='AbortError')download('image/jpeg','jpg')}},'image/jpeg',0.95)};
-$('btnPrint').onclick=()=>{
-  if(!ready())return;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function syncBlob(type){const u=flat().toDataURL(type,0.95),b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type})}
+// Chuẩn bị sẵn ảnh in mỗi khi ảnh thay đổi, để bấm In là gọi print() ngay (điện thoại chặn print() nếu gọi trễ)
+let prepT=null;
+function preparePrint(){clearTimeout(prepT);prepT=setTimeout(()=>{if(photo&&!live){try{$('printImg').src=cv.toDataURL('image/jpeg',0.95)}catch(e){}}},250)}
+const _draw=draw;draw=function(){_draw();if(!live)preparePrint()};
+function applyPageCss(){
   const p=$('paper').value;pref('paper',p);pref('borderless',$('borderless').checked?'1':'0');
   const land=cv.width>cv.height;let css='';
   const m=$('borderless').checked?'0':'4mm';
@@ -317,9 +322,22 @@ $('btnPrint').onclick=()=>{
   else{let [w,h]=p.split('x').map(Number);if(land)[w,h]=[h,w];
     css=`@page{size:${w}mm ${h}mm;margin:${m}} #printArea{width:calc(${w}mm - 2*${m});height:calc(${h}mm - 2*${m})}`}
   $('pageStyle').textContent='@media print{'+css+'}';
-  $('printImg').onload=()=>setTimeout(()=>window.print(),50);
-  $('printImg').src=cv.toDataURL('image/png');
+}
+$('btnPrint').onclick=async()=>{
+  if(!ready())return;
+  applyPageCss();
+  if(isIOS&&navigator.canShare){
+    // iPhone/iPad: mở bảng chia sẻ, chọn "In" (app cài ở màn hình chính không gọi được lệnh in trực tiếp)
+    const f=new File([syncBlob('image/jpeg')],`frame_${stamp()}.jpg`,{type:'image/jpeg'});
+    toast('Chọn "In" trong bảng vừa hiện ra');
+    try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')toast('Không mở được. Bấm Lưu vào Ảnh rồi in từ app Ảnh.')}
+    return;
+  }
+  const img=$('printImg'),want=cv.toDataURL('image/jpeg',0.95);
+  if(img.src!==want)img.src=want;
+  try{window.print()}catch(e){toast('Máy này không in trực tiếp được. Bấm Lưu vào Ảnh rồi in từ app Ảnh.')}
 };
+$('paper').onchange=applyPageCss;$('borderless').onchange=applyPageCss;
 
 /* ---------- offline (service worker) ---------- */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
