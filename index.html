@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Ghép Frame Ảnh</title>
+<title>Delta 2026530</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e60012">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ghép Frame">
+<meta name="apple-mobile-web-app-title" content="Delta 2026530">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -63,6 +63,23 @@
     #hint{font-size:12px;bottom:14px}
     .frames{grid-template-columns:repeat(4,1fr)}
   }
+
+  #btnModel{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;cursor:pointer;padding:0;flex:none}
+  #mdl{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
+  #mdl .top{display:flex;gap:8px;align-items:center;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:#fff;border-bottom:1px solid var(--line)}
+  #mdlQ{flex:1;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;outline:none;text-transform:uppercase}
+  #mdlQ:focus{border-color:var(--red)}
+  #mdlClose{width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer}
+  #mdlSum{font-size:13px;color:var(--muted);padding:8px 14px 0}
+  #mdlList{flex:1;overflow-y:auto;padding:8px 12px max(16px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  .mi{background:#fff;border-left:5px solid var(--red);border-radius:8px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+  .mi .l{flex:1;min-width:0}
+  .mi .c{font-weight:700;font-size:16px;word-break:break-all}
+  .mi .c mark{background:#ffe1e3;color:inherit}
+  .mi .n{font-size:13px;color:var(--muted);margin-top:2px}
+  .mi .p{font-weight:700;color:var(--red);white-space:nowrap;font-size:14px}
+  .mno{text-align:center;padding:40px 16px;color:var(--ink)}
+  .mno b{display:block;font-size:20px;color:#b00;margin-bottom:6px}
   #printArea{display:none}
   @media print{
     body>*:not(#printArea){display:none!important}
@@ -74,9 +91,10 @@
 </head>
 <body>
 <header>
-  <h1>Ghép <b>Frame</b> Ảnh</h1>
+  <h1>Delta <b>2026530</b></h1>
   <div class="sp"></div>
   <span id="info" style="font-size:13px;color:var(--muted)"></span>
+  <button id="btnModel" title="Tra model Hi-end" aria-label="Tra model Hi-end">🔍</button>
 </header>
 <main>
   <div id="stageWrap">
@@ -143,6 +161,14 @@
   </aside>
 </main>
 <div id="printArea"><img id="printImg" alt=""></div>
+<div id="mdl" class="hidden">
+  <div class="top">
+    <input id="mdlQ" type="search" placeholder="Nhập mã model, vd RF690" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+    <button id="mdlClose" aria-label="Đóng">✕</button>
+  </div>
+  <div id="mdlSum"></div>
+  <div id="mdlList"></div>
+</div>
 <div id="toast"></div>
 <video id="video" playsinline muted autoplay class="hidden"></video>
 
@@ -338,6 +364,36 @@ $('btnPrint').onclick=async()=>{
   try{window.print()}catch(e){toast('Máy này không in trực tiếp được. Bấm Lưu vào Ảnh rồi in từ app Ảnh.')}
 };
 $('paper').onchange=applyPageCss;$('borderless').onchange=applyPageCss;
+
+
+/* ---------- tra model Hi-end ---------- */
+const MODELS=[["AW-T08DU1600LV(MK)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",13190000],["VC-CL250M(W)","Máy hút bụi","Lò vi sóng, lò nướng & máy hút bụi",9990000],["VC-CL550M(B)","Máy hút bụi","Lò vi sóng, lò nướng & máy hút bụi",11490000],["RWF-IW2469BVN(K)","Máy Nước Nóng Lạnh Làm Đá","Máy lọc nước & nước nóng lạnh",11990000],["GR-RF606WI-PMV(60)-AG","Tủ Lạnh Thông Minh 470L","Tủ lạnh",17490000],["GR-RF611WI-PGV(22)-XK","Tủ Lạnh Thông Minh 474L","Tủ lạnh",17990000],["GR-RF677WI-PMV(06)-MG","Tủ Lạnh Thông Minh 515L","Tủ lạnh",17990000],["GR-RS696WI-PMV(60)-AG","Tủ Lạnh Thông Minh 555L","Tủ lạnh",17990000],["GR-RS775WI-PMV(06)-MG","Tủ Lạnh Thông Minh 596L","Tủ lạnh",17990000],["GR-RF675WI-PMV(06)-MG","Tủ Lạnh Thông Minh 515L","Tủ lạnh",18990000],["GR-RF677WI-PGV(22)-XK","Tủ Lạnh Thông Minh 515L","Tủ lạnh",18990000],["GR-RS910WI-PMV(06)-MG","Tủ Lạnh Thông Minh NaturePURE 711L","Tủ lạnh",24990000],["GR-RF681WI-PGV(D4)","Tủ Lạnh Âm Tường JAPANDi KUMO 521L","Tủ lạnh",26490000],["GR-RF680WI-PGV(D4)","Tủ Lạnh Âm Tường JAPANDi KUMO 520L","Tủ lạnh",29590000],["GR-RF665WIA-PGV(22)-XK","Tủ Lạnh Thông Minh 515L","Tủ lạnh",29990000],["GR-RF900WI-PMV(06)-MG","Tủ Lạnh Thông Minh NaturePURE 711L","Tủ lạnh",29990000],["GR-RS755WIA-PGV(22)-XK","Tủ Lạnh Thông Minh 568L","Tủ lạnh",29990000],["GR-RS905WIA-PGV(22)-XK","Tủ Lạnh Thông Minh NaturePURE 711L","Tủ lạnh",29990000],["GR-RF895WIA-PGV(22)-XK","Tủ Lạnh Thông Minh NaturePURE 711L","Tủ lạnh",34990000],["GR-RF695WI-PGV(67)","Tủ Lạnh Âm Tường Cao Cấp JAPANDi 535L","Tủ lạnh",51990000],["GR-RF690WI-PGV(67)","Tủ Lạnh Âm Tường Cao Cấp JAPANDi 533L","Tủ lạnh",54990000],["AW-DUK1300KV(MK)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",9490000],["AW-T06D1300KV(SG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",9990000],["AW-T26D1300TV(MG)","Máy giặt","Máy giặt & máy sấy",10490000],["TW-T21BU115UWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",10490000],["TW-T23BU105UWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",10790000],["AW-DM1400LV(MK)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",10990000],["AW-T26D1400TV(MG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",10990000],["TW-T21B120UWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",11290000],["AW-DM1600LV(SG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",11490000],["AW-T06D1600LV(MK)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",11690000],["AW-T26D1600XV(MG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",11990000],["TW-T21BU130UWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",12590000],["TW-T23BU115UWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",12590000],["TW-T33B120UWV(MK)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",12990000],["AW-T08D1600LV(MK)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",13190000],["TW-T21BU140UWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",13590000],["AW-DUN1800MV(SG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",13690000],["TW-T25BZU115MWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",13990000],["TW-T33B130UWV(MK)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",13990000],["AW-T08DUH1800MV(MG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",14890000],["TD-T21B90HWV(MG)","Máy sấy bơm nhiệt","Máy giặt & máy sấy",14890000],["TW-T33B140UWV(MK)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",14990000],["TWD-T21BU115UWV(MG)","Máy Giặt Sấy","Máy giặt & máy sấy",15290000],["TWD-T21BU140UWV(MG)","Máy Giặt Sấy","Máy giặt & máy sấy",15990000],["TW-T25BZP140MWV(MG)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",16890000],["TWD-T25BZU115MWV(MG)","Máy Giặt Sấy","Máy giặt & máy sấy",16990000],["TD-BP110GHV(MG)","Máy sấy bơm nhiệt","Máy giặt & máy sấy",18290000],["TWD-T25BZP140MWV(MG)","Máy Giặt Sấy","Máy giặt & máy sấy",18990000],["TD-T25BS110HWV(MG)","Máy Sấy Bơm Nhiệt","Máy giặt & máy sấy",22290000],["TWD-T35BP160MWV(MG)","Máy Giặt Sấy","Máy giặt & máy sấy",22990000],["TD-T37BS100HWV(WT)","Máy Sấy Bơm Nhiệt","Máy giặt & máy sấy",26990000],["TW-T37BZP140MWV(WT)","Máy Giặt Cửa Trước","Máy giặt & máy sấy",28990000],["TWD-T40BZP140MWV(KK)","Tháp Giặt Sấy","Máy giặt & máy sấy",45990000],["AW-T26D1500XV(MG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",12490000],["AW-T26D2000QV(MG)","Máy Giặt Cửa Trên","Máy giặt & máy sấy",17990000],["TD-T31B130HWV(MG)","Máy Sấy Bơm Nhiệt","Máy giặt & máy sấy",19990000],["TD-T33BS130HWV(MK)","Máy Sấy Bơm Nhiệt","Máy giặt & máy sấy",20990000],["KT-17DR1NV","Bình Đun Siêu Tốc","Gia dụng nhỏ",1250000],["BL-70GR2UV","Máy Xay Sinh Tố","Gia dụng nhỏ",1550000],["KT-15DRTVN(H)","Bình Đun Siêu Tốc Chống Tràn","Gia dụng nhỏ",1550000],["KT-15DRTVN(W)","Bình Đun Siêu Tốc Chống Tràn","Gia dụng nhỏ",1550000],["BL-70GS1PV","Máy Xay Sinh Tố","Gia dụng nhỏ",1890000],["BL-70PS1PV","Máy Xay Sinh Tố","Gia dụng nhỏ",1990000],["RC-10DR5UVN(H)","Nồi Cơm Điện Tử","Gia dụng nhỏ",2390000],["RC-18DR3PV(G)","Nồi Cơm Điện Tử","Gia dụng nhỏ",2490000],["RC-18DR2PV(K)","Nồi Cơm Điện Tử","Gia dụng nhỏ",2590000],["F-DSC40XVN(W)","Quạt Tuần Hoàn","Gia dụng nhỏ",2690000],["RC-18DR5UVN(H)","Nồi Cơm Điện Tử","Gia dụng nhỏ",2790000],["RC-18DR5UVN(W)","Nồi Cơm Điện Tử","Gia dụng nhỏ",2790000],["F-DSC50XVN(W)","Quạt Tuần Hoàn","Gia dụng nhỏ",2890000],["F-LSD30(W)VN","Quạt Máy","Gia dụng nhỏ",2990000],["RC-10IX1PV","Nồi Cơm Điện Tử Cao Tần","Gia dụng nhỏ",3090000],["AF-74CS1SRVN(H)","Nồi Chiên Không Dầu","Gia dụng nhỏ",3150000],["AF-74CS2SRVN(B)","Nồi Chiên Không Dầu","Gia dụng nhỏ",3150000],["RC-18NMFVN(WT)","Nồi Cơm Điện Tử","Gia dụng nhỏ",3202500],["RC-18NTFV(W)","Nồi Cơm Điện Tử","Gia dụng nhỏ",3250000],["RC-18DR4TVN(W)","Nồi Cơm Điện Tử","Gia dụng nhỏ",3490000],["RC-18IX1PV","Nồi Cơm Điện Tử Cao Tần","Gia dụng nhỏ",3490000],["RC-18DR4TVN(H)","Nồi Cơm Điện Tử","Gia dụng nhỏ",3590000],["RC-10IP1PV","Nồi Cơm Điện Tử Cao Tần","Gia dụng nhỏ",3890000],["RC-18IP1PV","Nồi Cơm Điện Tử Cao Tần","Gia dụng nhỏ",4290000],["F-DSC80XVN(W)","Quạt Tuần Hoàn","Gia dụng nhỏ",4490000],["RC-18RH(CG)VN","Nồi Cơm Điện Tử Cao Tần","Gia dụng nhỏ",5990000],["RC-15VXVVN(H)","Nồi Cơm Cao Tần Hút Chân Không","Gia dụng nhỏ",6590000],["TAP-YE130PVN(W)","Máy Lọc Không Khí","Gia dụng nhỏ",15990000],["RC-18VXWVN(W)","Nồi Cơm Điện Tử Cao Tần Áp Suất Chân Không","Gia dụng nhỏ",18990000],["MW3-EM26PE(BM)VN","Lò Vi Sóng Điện Tử","Lò vi sóng, lò nướng & máy hút bụi",2990000],["MW3-EG26PE(BM)VN","Lò Vi Sóng Điện Tử","Lò vi sóng, lò nướng & máy hút bụi",3490000],["ER-SGS34(S1)VN","Lò Vi Sóng Điện Tử","Lò vi sóng, lò nướng & máy hút bụi",3890000],["MW3-AC27PE(BM)VN","Lò Vi Sóng Điện Tử","Lò vi sóng, lò nướng & máy hút bụi",4990000],["TL2-SAC25GZC(GR)","Lò Chiên Không Dầu Thông Minh","Lò vi sóng, lò nướng & máy hút bụi",4990000],["MS3-STQ20SE(BK)","Lò Hấp Nướng Thông Minh","Lò vi sóng, lò nướng & máy hút bụi",8990000],["MX2-STR25SC(WH)","Lò Vi Sóng Cao Cấp Hấp Nướng Thông Minh JAPANDi","Lò vi sóng, lò nướng & máy hút bụi",16990000],["TL2-SAC25GZC(RD)","Lò Chiên Không Dầu Thông Minh","Lò vi sóng, lò nướng & máy hút bụi",4990000],["TWH-45EMC1PVN(K)-KB","Máy Tắm Nước Nóng","Máy lọc nước & nước nóng lạnh",5690000],["RWF-W1830BV(K)","Máy Nước Nóng Lạnh","Máy lọc nước & nước nóng lạnh",6290000],["RWF-W1830UVBV(T)","Máy Nước Nóng Lạnh","Máy lọc nước & nước nóng lạnh",6890000],["RWF-IW2469BVN(W)","Máy Nước Nóng Lạnh Làm Đá","Máy lọc nước & nước nóng lạnh",10990000],["TWP-W2398SVN(M)","Máy Lọc Nước Originpure™","Máy lọc nước & nước nóng lạnh",13990000],["TWP-W2399SVN(M)","Máy Lọc Nước Originpure™","Máy lọc nước & nước nóng lạnh",13990000],["TWP-IW2469SVN(W)","Máy Lọc Nước Làm Đá","Máy lọc nước & nước nóng lạnh",17490000],["TWP-IW2469SVN(K)","Máy Lọc Nước Làm Đá","Máy lọc nước & nước nóng lạnh",17990000],["RAS-H10F2KCVSG-V","Điều hòa không khí","Điều hòa",12390000],["RAS-H13F2KCVSG-V","Điều hòa không khí","Điều hòa",14290000],["RAS-H18F2KCVSG-V","Điều hòa không khí","Điều hòa",20490000],["RAS-H24F2KCVSG-V","Điều hòa không khí","Điều hòa",25890000],["RAS-H13T4KCVRG-V","Điều hòa không khí","Điều hòa",21590000],["RAS-H18T4KCVRG-V","Điều hòa không khí","Điều hòa",26190000],["RAS-H13L2KCVRG-V","Điều hòa không khí","Điều hòa",21590000],["RAS-H18L2KCVRG-V","Điều hòa không khí","Điều hòa",26190000],["RAS-H10E2KCVG-V","Điều hòa không khí","Điều hòa",12390000],["RAS-H13E2KCVG-V","Điều hòa không khí","Điều hòa",14290000],["RAS-H18E2KCVG-V","Điều hòa không khí","Điều hòa",20490000],["RAS-H24E2KCVG-V","Điều hòa không khí","Điều hòa",25890000],["RAS-H13Z2KCVG-V","Điều hòa không khí","Điều hòa",13990000],["DW-15F8(B)-VN","Máy Rửa Chén Originclean™","Máy rửa chén",25990000],["DW-15F7(G)-VN","Máy Rửa Chén Originclean™","Máy rửa chén",29990000]];
+const mNorm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const mIdx=MODELS.map(m=>({m,k:mNorm(m[0]),n:mNorm(m[1]+' '+m[2])}));
+const mMoney=v=>v.toLocaleString('de-DE')+'đ';
+const mEsc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function mHi(code,q){ if(!q) return mEsc(code);
+  let out='',j=0,start=-1; const chars=[...code]; const pos=[];
+  for(let i=0;i<chars.length;i++){ if(/[A-Za-z0-9]/.test(chars[i])) pos.push(i); }
+  const norm=pos.map(i=>chars[i].toUpperCase()).join(''); const at=norm.indexOf(q);
+  const on=new Set(at<0?[]:pos.slice(at,at+q.length));
+  return chars.map((c,i)=>on.has(i)?'<mark>'+mEsc(c)+'</mark>':mEsc(c)).join('').replace(/<\/mark><mark>/g,'');
+}
+function mRender(){
+  const raw=$('mdlQ').value, q=mNorm(raw);
+  let res=q?mIdx.filter(x=>x.k.includes(q)):mIdx;
+  if(q&&!res.length) res=mIdx.filter(x=>x.n.includes(q));
+  if(q) res=res.slice().sort((a,b)=>(a.k.indexOf(q)-b.k.indexOf(q))||(b.m[3]-a.m[3]));
+  else res=res.slice().sort((a,b)=>b.m[3]-a.m[3]);
+  $('mdlSum').textContent=q?(res.length?`Có ${res.length} model khớp trong list Hi-end`:''):`List Hi-end: ${MODELS.length} model. Gõ vài ký tự của mã để tìm.`;
+  $('mdlList').innerHTML=(q&&!res.length)
+    ? `<div class="mno"><b>KHÔNG CÓ trong list Hi-end</b>Kiểm tra lại mã "${mEsc(raw)}" trên máy / hoá đơn.</div>`
+    : res.map(x=>`<div class="mi"><div class="l"><div class="c">${mHi(x.m[0],q)}</div><div class="n">${mEsc(x.m[1])} · ${mEsc(x.m[2])}</div></div><div class="p">${mMoney(x.m[3])}</div></div>`).join('');
+  $('mdlList').scrollTop=0;
+}
+$('btnModel').onclick=()=>{$('mdl').classList.remove('hidden');$('mdlQ').value='';mRender();setTimeout(()=>$('mdlQ').focus(),50)};
+$('mdlClose').onclick=()=>$('mdl').classList.add('hidden');
+$('mdlQ').oninput=mRender;
 
 /* ---------- offline (service worker) ---------- */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
