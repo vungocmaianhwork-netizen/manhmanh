@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tải ảnh của bạn</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<style>
+  body{margin:0;background:#f4f1ec;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#222;text-align:center}
+  .w{max-width:520px;margin:0 auto;padding:18px 16px 32px}
+  h1{font-size:20px;margin:6px 0 14px}
+  img{width:100%;min-height:200px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.15);background:#fff;display:block;-webkit-touch-callout:default}
+  .btn{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:12px;background:#e60012;color:#fff;font-size:18px;font-weight:700;text-decoration:none;box-sizing:border-box}
+  .note{font-size:15px;color:#555;margin-top:12px;line-height:1.5}
+  .err{color:#b00;font-size:17px;margin-top:40px}
+</style>
+</head>
+<body><div class="w" id="w">
+  <h1>Ảnh của bạn đây!</h1>
+  <img id="im" alt="Ảnh của bạn">
+  <div class="note">📲 <b>Nhấn giữ vào ảnh</b> rồi chọn <b>Lưu vào Ảnh</b> / <b>Tải hình ảnh xuống</b>.</div>
+  <a class="btn" id="dl" target="_blank" rel="noopener">⬇ Mở ảnh gốc trên Google Drive</a>
+  <div class="note" style="font-size:13px;color:#888">Ảnh tự xoá sau 24 giờ.</div>
+</div>
+<script>
+const id=((location.hash.match(/d=([\w-]+)/)||[])[1]||'');
+const fail=t=>{document.getElementById('w').innerHTML='<div class="err">'+t+'</div>'};
+if(!/^[\w-]{20,}$/.test(id)) fail('Link không đúng. Nhờ nhân viên tạo lại mã QR nhé.');
+else{
+  const im=document.getElementById('im');let tried=0;
+  const srcs=['https://lh3.googleusercontent.com/d/'+id+'=w2000','https://drive.google.com/thumbnail?id='+id+'&sz=w2000'];
+  im.onerror=()=>{tried++; if(tried<srcs.length) im.src=srcs[tried]; else fail('Ảnh đã hết hạn hoặc chưa tải được. Nhờ nhân viên tạo lại mã QR nhé.')};
+  im.src=srcs[0];
+  document.getElementById('dl').href='https://drive.google.com/file/d/'+id+'/view';
+}
+</script>
+</body></html>
