@@ -2732,7 +2732,7 @@ async function makeQR(){
   let id=qrLast&&qrLast.sig===sig?qrLast.id:null;
   if(!id){
     try{
-      const r=await fetch(QR_SCRIPT_URL,{method:'POST',body:JSON.stringify({key:QR_KEY,name:`delta_${stamp()}.jpg`,img:b64})});
+      const r=await fetch(QR_SCRIPT_URL,{method:'POST',credentials:'omit',redirect:'follow',body:JSON.stringify({key:QR_KEY,name:`delta_${stamp()}.jpg`,img:b64})});
       const t=await r.text(); let j; try{j=JSON.parse(t)}catch(_){throw new Error('Script không trả JSON (HTTP '+r.status+'): '+t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,120))}
       if(!j.ok)throw new Error('Script báo lỗi: '+j.err); id=j.id; qrLast={sig,id};
     }catch(e){return qrFail('Không lưu được ảnh lên Drive. Chi tiết: '+(e&&e.message||e))}
