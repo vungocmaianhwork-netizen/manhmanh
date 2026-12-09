@@ -1,5 +1,5 @@
 // Lưu app vào máy để chạy không cần mạng. Đổi số phiên bản khi cập nhật app.
-const CACHE = 'delta-2026530-v11';
+const CACHE = 'delta-2026530-v12';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
