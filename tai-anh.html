@@ -13,6 +13,10 @@
   img{width:100%;min-height:200px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.15);background:#fff;display:block;-webkit-touch-callout:default}
   .btn{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:12px;background:#e60012;color:#fff;font-size:18px;font-weight:700;text-decoration:none;box-sizing:border-box}
   .note{font-size:15px;color:#555;margin-top:12px;line-height:1.5}
+  .ht{margin-top:18px;padding:14px;border:2px dashed #e60012;border-radius:12px;background:#fff;text-align:left}
+  .ht h2{font-size:17px;margin:0 0 8px;color:#e60012;text-align:center}
+  .ht p{margin:0;font-size:16px;line-height:1.7;font-weight:600;word-break:break-word;user-select:all;-webkit-user-select:all}
+  .btn2{background:#222}
   .err{color:#b00;font-size:17px;margin-top:40px}
 </style>
 </head>
@@ -20,6 +24,11 @@
   <h1>Ảnh của bạn đây!</h1>
   <img id="im" alt="Ảnh của bạn">
   <div class="note">📲 <b>Nhấn giữ vào ảnh</b> rồi chọn <b>Lưu vào Ảnh</b> / <b>Tải hình ảnh xuống</b>.</div>
+  <div class="ht">
+    <h2>Đăng ảnh lên Facebook / Instagram / TikTok kèm hashtag</h2>
+    <p id="tags">#ToshibaLifestyleVietnam #MuaToshibaTrungiPhoneDuo #MuaLocTienNghi #NhanLocMayMan #OriginTechBuyAndWin</p>
+  </div>
+  <button class="btn btn2" id="cp">📋 Sao chép hashtag</button>
   <a class="btn" id="dl" target="_blank" rel="noopener">⬇ Mở ảnh gốc trên Google Drive</a>
   <div class="note" style="font-size:13px;color:#888">Ảnh tự xoá sau 24 giờ.</div>
 </div>
@@ -34,5 +43,9 @@ else{
   im.src=srcs[0];
   document.getElementById('dl').href='https://drive.google.com/file/d/'+id+'/view';
 }
+const cp=document.getElementById('cp');
+if(cp) cp.onclick=async()=>{const t=document.getElementById('tags').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  cp.textContent='✅ Đã sao chép, dán vào bài đăng nhé!';setTimeout(()=>cp.textContent='📋 Sao chép hashtag',2500)};
 </script>
 </body></html>
