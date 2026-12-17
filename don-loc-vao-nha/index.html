@@ -213,13 +213,15 @@ body{margin:0;background:#2a1d16;color:var(--ink);font-family:var(--font);overfl
     <p class="big">Bạn đã đón lộc thành công!</p>
     <p class="res" id="winRes"></p>
     <p class="sub">Mời bạn gieo quẻ nhận quà Toshiba</p>
-    <div class="row"><button class="btn" data-replay type="button">LƯỢT MỚI</button></div>
+    <p class="sub backIn">Tự về màn hình chính sau <b>8</b> giây</p>
+    <div class="row"><button class="btn" data-home type="button">VỀ MÀN CHÍNH</button></div>
   </section>
 
   <section class="card" id="sLose" hidden>
     <p class="big">Lộc đang chờ bạn lần nữa!</p>
     <p class="res" id="loseRes"></p>
-    <div class="row"><button class="btn" data-replay type="button">CHƠI LẠI</button><button class="btn ghost" data-home type="button">VỀ MÀN CHÍNH</button></div>
+    <p class="sub backIn">Tự về màn hình chính sau <b>8</b> giây</p>
+    <div class="row"><button class="btn" data-home type="button">VỀ MÀN CHÍNH</button></div>
   </section>
 
   <section id="menu" hidden>
@@ -378,13 +380,15 @@ const api = {
   get playing(){ return phase==='play'; }
 };
 
+const BACK_SEC=8;
 function show(id){ ['sStart','sWin','sLose','menu'].forEach(s => $(s).hidden = s!==id); }
 function setPhase(p){
   phase = p; clearTimeout(idleT);
   $('hud').hidden = !(p==='play'||p==='count'); $('count').hidden = p!=='count';
   if (p==='attract') show('sStart'); else if (p==='win') show('sWin'); else if (p==='lose') show('sLose'); else if (p==='menu') show('menu'); else show(null);
   document.body.style.cursor = (p==='play' && GAME && GAME.hideCursor) ? 'none' : '';
-  if (p==='win'||p==='lose') idleT = setTimeout(()=>{ if (phase===p) home(); }, 20000);
+  if (p==='win'||p==='lose'){ let n=BACK_SEC; const upd=()=>document.querySelectorAll('.backIn b').forEach(b=>b.textContent=n); upd();
+    const tickBack=()=>{ if (phase!==p) return; n--; if (n<=0) return home(); upd(); idleT=setTimeout(tickBack,1000); }; idleT=setTimeout(tickBack,1000); }
   net.broadcast();
 }
 function mount(g){
