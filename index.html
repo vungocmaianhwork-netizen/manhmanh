@@ -2740,7 +2740,7 @@ async function makeQR(){
     }catch(e){return qrFail('Không lưu được ảnh lên Drive. Chi tiết: '+(e&&e.message||e))}
   }
   $('qrSpin').classList.add('hidden');
-  drawQR(DL_PAGE+'#d='+id);$('qrImg').classList.remove('hidden');
+  drawQR(DL_PAGE+'#d='+id+(curFrame&&/midea/i.test(curFrame.id)?'&b=midea':''));$('qrImg').classList.remove('hidden');
   $('qrMsg').textContent='Mã dùng được trong 24 giờ, sau đó ảnh tự xoá.';
 }
 $('btnQR').onclick=makeQR;$('qrRetry').onclick=makeQR;$('qrClose').onclick=()=>$('qrBox').classList.add('hidden');

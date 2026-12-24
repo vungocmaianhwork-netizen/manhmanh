@@ -17,6 +17,10 @@
   .ht h2{font-size:17px;margin:0 0 8px;color:#e60012;text-align:center}
   .ht p{margin:0;font-size:16px;line-height:1.7;font-weight:600;word-break:break-word;user-select:all;-webkit-user-select:all}
   .btn2{background:#222}
+  .qrh{margin-top:18px;padding:14px;border-radius:12px;background:#fff;border:2px solid #0092d8}
+  .qrh h2{font-size:17px;margin:0 0 8px;color:#0092d8}
+  .qrh img{width:70%;max-width:260px;min-height:0;margin:0 auto;box-shadow:none;border-radius:0}
+  body.midea .btn{background:#0092d8} body.midea .btn2{background:#222} body.midea .ht{border-color:#0092d8} body.midea .ht h2{color:#0092d8}
   .err{color:#b00;font-size:17px;margin-top:40px}
 </style>
 </head>
@@ -28,11 +32,18 @@
     <h2>Đăng ảnh lên Facebook / Instagram / TikTok kèm hashtag</h2>
     <p id="tags">#ToshibaLifestyleVietnam #MuaToshibaTrungiPhoneDuo #MuaLocTienNghi #NhanLocMayMan #OriginTechBuyAndWin</p>
   </div>
+  <div class="qrh" id="qrh" style="display:none">
+    <h2>Quét mã để lấy hashtag</h2>
+    <img src="qr-hashtag-midea.png" alt="QR hashtag Midea">
+  </div>
   <button class="btn btn2" id="cp">📋 Sao chép hashtag</button>
   <a class="btn" id="dl" target="_blank" rel="noopener">⬇ Mở ảnh gốc trên Google Drive</a>
   <div class="note" style="font-size:13px;color:#888">Ảnh tự xoá sau 24 giờ.</div>
 </div>
 <script>
+if(/(^|[#&])b=midea/.test(location.hash)){document.body.classList.add('midea');document.title='Tải ảnh của bạn';
+  document.getElementById('tags').textContent='#Midea #MideaVN #SimplyIdeal #WorldClassPerformance';
+  document.getElementById('qrh').style.display='block';}
 const id=((location.hash.match(/d=([\w-]+)/)||[])[1]||'');
 const fail=t=>{document.getElementById('w').innerHTML='<div class="err">'+t+'</div>'};
 if(!/^[\w-]{20,}$/.test(id)) fail('Link không đúng. Nhờ nhân viên tạo lại mã QR nhé.');
